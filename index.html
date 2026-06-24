@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Навигатор по судьбе</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F3EE;
+      --dark: #1C1A18;
+      --gold: #C9A96E;
+      --muted: #8C8279;
+      --soft: #EDE7DE;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 300;
+      color: #F7F3EE;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(247,243,238,0.55);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .scroll-hint {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.3);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section {
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #2E2B28;
+      margin-bottom: 20px;
+    }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--dark);
+      border-left: 2px solid var(--gold);
+      padding-left: 28px;
+      margin: 48px 0;
+    }
+
+    /* WHAT'S INSIDE */
+    .inside-box {
+      background: var(--soft);
+      border-radius: 4px;
+      padding: 40px;
+      margin: 48px 0;
+    }
+
+    .inside-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+
+    .inside-list {
+      list-style: none;
+    }
+
+    .inside-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(28,26,24,0.08);
+      font-size: 16px;
+      color: #2E2B28;
+      line-height: 1.6;
+    }
+
+    .inside-list li:last-child {
+      border-bottom: none;
+    }
+
+    .inside-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 12px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--dark);
+      border-radius: 4px;
+      padding: 56px 40px;
+      text-align: center;
+      margin: 48px 0;
+    }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      color: #F7F3EE;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .cta-section h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cta-price {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.45);
+      margin-bottom: 32px;
+    }
+
+    .cta-price strong {
+      color: var(--gold);
+      font-size: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: 0;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 48px;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .cta-note {
+      font-size: 13px;
+      color: rgba(247,243,238,0.3);
+      margin-top: 20px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      text-align: center;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 0.5em;
+      margin: 48px 0;
+      opacity: 0.5;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+      .inside-box { padding: 28px 20px; }
+      .cta-section { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-eyebrow">Твой внутренний календарь</span>
+    <h1 class="hero-title">Навигатор<br><em>по судьбе</em></h1>
+    <p class="hero-sub">Узнай в каком году своего жизненного цикла ты находишься — и перестань бороться с течением</p>
+    <span class="scroll-hint">↓ читать дальше</span>
+  </section>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <section class="section">
+      <p>Ты замечала, что жизнь идёт волнами? 🌊</p>
+      <p>Иногда всё складывается само собой — идеи приходят, люди встречаются в нужное время, деньги текут. А иногда будто стена. Всё валится из рук, отношения трещат, и ты думаешь: <em>что со мной не так?</em></p>
+      <p>С тобой всё так. Ты просто не знаешь своего кода.</p>
+    </section>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <section class="section">
+      <span class="section-label">Почему это происходит</span>
+
+      <p>Каждый человек приходит в этот мир не случайно — в определённый день, в определённую дату. И это не просто цифры в паспорте. Это твой внутренний календарь. Твоя карта.</p>
+
+      <p>Существует определённый цикл жизни. И каждый год этого цикла несёт свою энергию, свои задачи и свои дары. Один год создан для риска и прорывов. Другой — для тишины и переосмысления. Третий — для урожая и признания.</p>
+
+      <div class="pull-quote">
+        Когда ты не знаешь в каком году находишься — ты борешься с течением. Когда знаешь — начинаешь действовать в такт своей жизни.
+      </div>
+
+      <p>Ты перестаёшь себя винить. Ты перестаёшь сравнивать себя с другими. Ты просто знаешь: сейчас моё время для этого. И это меняет всё. ✨</p>
+    </section>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <section class="section">
+      <span class="section-label">Что внутри</span>
+
+      <div class="inside-box">
+        <h3>Гайд «Навигатор по судьбе» — это твоя личная карта</h3>
+        <ul class="inside-list">
+          <li>Формула расчёта своего текущего года — просто и понятно</li>
+          <li>Смысл и код каждого года — что делать, чего избегать, чего ждать</li>
+          <li>Как цикл влияет на отношения, деньги, здоровье и карьеру</li>
+          <li>Как посчитать партнёра и детей — и наконец понять их поведение</li>
+        </ul>
+      </div>
+
+      <p>После прочтения ты поймёшь почему последние годы были именно такими. И что тебя ждёт дальше. 🌿</p>
+      <p>Больше не нужно гадать. Просто знай свой код — и живи в потоке.</p>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>Узнай свой код<br><em>прямо сейчас</em></h2>
+      <div class="cta-price">
+        Гайд «Навигатор по судьбе»
+        <strong>900 ₽</strong>
+      </div>
+      <a href="https://payform.ru/9abQqpZ/" class="btn">Перейти к оплате</a>
+      <p class="cta-note">Гайд приходит сразу после оплаты</p>
+    </div>
+
+  </main>
+
+  <footer>
+    © sila.balance · Гармония тела и души
+  </footer>
+
+</body>
+</html>
